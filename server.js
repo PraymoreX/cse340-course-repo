@@ -16,7 +16,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 app.use(session({
-    secret: SESSION_SECRET,
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
