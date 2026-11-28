@@ -16,8 +16,14 @@ import {
     showCategoriesPage,
     showCategoryDetailsPage,
     showAssignCategoriesForm,
-    processAssignCategoriesForm
+    processAssignCategoriesForm,
+    showNewCategoryForm,
+    processNewCategoryForm,
+    categoryValidation,
+    showEditCategoryForm,
+    processEditCategoryForm
 } from './controllers/categories.js';
+
 import { testErrorPage } from './controllers/errors.js';
 import {
     showProjectsPage,
@@ -84,9 +90,28 @@ router.get(
     showAssignCategoriesForm
 );
 
+router.get(
+    '/new-category',
+    showNewCategoryForm
+);
+
+router.post(
+    '/new-category',
+    categoryValidation,
+    processNewCategoryForm
+);
+
 router.post(
     '/assign-categories/:projectId',
     processAssignCategoriesForm
+);
+
+router.get('/edit-category/:id', showEditCategoryForm);
+
+router.post(
+    '/edit-category/:id',
+    categoryValidation,
+    processEditCategoryForm
 );
 
 // Error handling route
