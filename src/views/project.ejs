@@ -28,9 +28,15 @@
                     </a>
                 <% }); %>
             </div>
-        <% } else { %>
+                <% } else { %>
             <p>No categories assigned to this project.</p>
         <% } %>
+
+        <p>
+            <a href="/assign-categories/<%= projectDetails.project_id %>">
+                Edit Categories
+            </a>
+        </p>
     <% } else { %>
         <h2>Project Not Found</h2>
         <p>The service project you requested does not exist.</p>
