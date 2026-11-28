@@ -369,3 +369,83 @@ main > h1 + h2 + p {
     background-color: #d1ecf1;
     border-color: #bee5eb;
 }
+
+
+/* Edit Project Form */
+
+.edit-project-form {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.edit-project-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.edit-project-form label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 15px;
+}
+
+.edit-project-form input,
+.edit-project-form textarea,
+.edit-project-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    color: #1e293b;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.edit-project-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.edit-project-form input:focus,
+.edit-project-form textarea:focus,
+.edit-project-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background-color: #ffffff;
+}
+
+.update-project-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.update-project-btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .edit-project-form {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}

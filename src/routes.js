@@ -24,7 +24,9 @@ import {
     showProjectDetailsPage,
     showNewProjectForm,
     processNewProjectForm,
-    projectValidation
+    projectValidation,
+    showEditProjectForm,
+    processEditProjectForm
 } from './controllers/projects.js';
 
 // Create an Express router
@@ -54,6 +56,16 @@ router.post(
 
 router.get('/projects', showProjectsPage);
 
+router.get(
+    '/edit-project/:id',
+    showEditProjectForm
+);
+
+router.post(
+    '/edit-project/:id',
+    processEditProjectForm
+);
+
 router.get('/project/:id', showProjectDetailsPage);
 
 router.get('/new-project', showNewProjectForm);
@@ -63,6 +75,7 @@ router.post(
     projectValidation,
     processNewProjectForm
 );
+
 
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
