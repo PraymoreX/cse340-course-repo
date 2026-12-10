@@ -2,6 +2,18 @@ import express from 'express';
 
 // Import controller functions
 import { showHomePage } from './controllers/index.js';
+
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm, 
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    showDashboard,
+    requireRole
+} from './controllers/users.js';
+
 import {
     showOrganizationsPage,
     showOrganizationDetailsPage,
@@ -41,20 +53,29 @@ const router = express.Router();
 // Define application routes
 router.get('/', showHomePage);
 router.get('/organizations', showOrganizationsPage);
+
 // Route for organization details page
 router.get('/organization/:id', showOrganizationDetailsPage);
-router.get('/new-organization', showNewOrganizationForm);
+
+// Admin-only organization routes
+router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
+
 router.get(
     '/edit-organization/:id',
+    requireRole('admin'),
     showEditOrganizationForm
 );
+
 router.post(
     '/new-organization',
+    requireRole('admin'),
     organizationValidation,
     processNewOrganizationForm
 );
+
 router.post(
     '/edit-organization/:id',
+    requireRole('admin'),
     organizationValidation,
     processEditOrganizationForm
 );
@@ -62,22 +83,30 @@ router.post(
 
 router.get('/projects', showProjectsPage);
 
+// Admin-only project routes
 router.get(
     '/edit-project/:id',
+    requireRole('admin'),
     showEditProjectForm
 );
 
 router.post(
     '/edit-project/:id',
+    requireRole('admin'),
     processEditProjectForm
 );
 
 router.get('/project/:id', showProjectDetailsPage);
 
-router.get('/new-project', showNewProjectForm);
+router.get(
+    '/new-project',
+    requireRole('admin'),
+    showNewProjectForm
+);
 
 router.post(
     '/new-project',
+    requireRole('admin'),
     projectValidation,
     processNewProjectForm
 );
@@ -85,34 +114,58 @@ router.post(
 
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
+
+// Admin-only category assignment routes
 router.get(
     '/assign-categories/:projectId',
+    requireRole('admin'),
     showAssignCategoriesForm
 );
 
+router.post(
+    '/assign-categories/:projectId',
+    requireRole('admin'),
+    processAssignCategoriesForm
+);
+
+// Admin-only category management routes
 router.get(
     '/new-category',
+    requireRole('admin'),
     showNewCategoryForm
 );
 
 router.post(
     '/new-category',
+    requireRole('admin'),
     categoryValidation,
     processNewCategoryForm
 );
 
-router.post(
-    '/assign-categories/:projectId',
-    processAssignCategoriesForm
+router.get(
+    '/edit-category/:id',
+    requireRole('admin'),
+    showEditCategoryForm
 );
-
-router.get('/edit-category/:id', showEditCategoryForm);
 
 router.post(
     '/edit-category/:id',
+    requireRole('admin'),
     categoryValidation,
     processEditCategoryForm
 );
+
+// Registration routes
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
+
+// User login and logout routes
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard);
 
 // Error handling route
 router.get('/test-error', testErrorPage);

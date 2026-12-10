@@ -7,9 +7,11 @@
     <% if (categoryDetails) { %>
         <h2><%= categoryDetails.name %></h2>
         <p>
-            <a href="/edit-category/<%= categoryDetails.category_id %>">
+            <% if (user && user.role_name === 'admin') { %>
+                <a href="/edit-category/<%= categoryDetails.category_id %>">
                 Edit Category
-            </a>
+                </a>
+            <% } %>
         </p>
 
         <h3>Service Projects</h3>

@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<main class="login-main">
+    <section class="login-section">
+        <div class="login-container">
+
+            <div class="login-header">
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-description">
+                    Log in to your account to continue.
+                </p>
+            </div>
+
+            <form class="login-form" action="/login" method="POST">
+
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        Email Address
+                    </label>
+                    <input
+                        class="form-input"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        Password
+                    </label>
+                    <input
+                        class="form-input"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button class="login-button" type="submit">
+                    Log In
+                </button>
+
+            </form>
+
+            <p class="login-footer">
+                Don't have an account?
+                <a class="login-link" href="/register">Register</a>
+            </p>
+
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

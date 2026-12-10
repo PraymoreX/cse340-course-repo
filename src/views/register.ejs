@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<main class="registration-main">
+    <section class="registration-section">
+        <div class="registration-container">
+
+            <div class="registration-header">
+                <h1 class="registration-title">Create an Account</h1>
+                <p class="registration-description">
+                    Register to get started.
+                </p>
+            </div>
+
+            <form class="registration-form" action="/register" method="POST">
+
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input
+                        class="form-input"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input
+                        class="form-input"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <button class="registration-button" type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="registration-footer">
+                Already have an account?
+                <a class="registration-link" href="/login">Log in</a>
+            </p>
+
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

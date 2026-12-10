@@ -6,7 +6,9 @@
     <p>Here are a few of our partner organizations:</p>
 
     <p>
-        <a href="/new-organization">Add a new organization</a>
+        <% if (user && user.role_name === 'admin') { %>
+        <a href="/new-organization">Add New Organization</a>
+        <% } %>
     </p>
 
     <ul>
