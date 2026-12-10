@@ -1,4 +1,4 @@
-import { createUser, authenticateUser } from '../models/users.js';
+import { createUser, authenticateUser, getAllUsers,  } from '../models/users.js';
 import bcrypt from 'bcrypt';
 
 const saltRounds = 10;
@@ -125,4 +125,19 @@ export function requireRole(role) {
 
         next();
     };
+}
+
+export async function showAllUsers(req, res) {
+    try {
+        const users = await getAllUsers();
+
+        res.render('users', {
+            title: 'Manage Users',
+            users
+        });
+    } catch (error) {
+        console.error('Error retrieving users:', error);
+        req.flash('error', 'Unable to retrieve users.');
+        return res.redirect('/dashboard');
+    }
 }

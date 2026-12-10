@@ -1,3 +1,4 @@
+
 <%- include('partials/header') %>
 
 <main class="dashboard-main">
@@ -12,6 +13,14 @@
                 <p><strong>Name:</strong> <%= name %></p>
                 <p><strong>Email:</strong> <%= email %></p>
             </div>
+
+            <% if (user && user.role_name === 'admin') { %>
+                <div class="dashboard-admin-actions">
+                    <a class="dashboard-admin-link" href="/users">
+                        Manage Users
+                    </a>
+                </div>
+            <% } %>
 
         </div>
     </section>

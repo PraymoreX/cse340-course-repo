@@ -1,0 +1,45 @@
+
+<%- include('partials/header') %>
+
+<main class="users-main">
+    <section class="users-section">
+        <div class="users-container">
+
+            <div class="users-header">
+                <h1 class="users-title"><%= title %></h1>
+                <p class="users-description">
+                    View all registered users and their assigned roles.
+                </p>
+            </div>
+
+            <div class="users-table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% users.forEach(user => { %>
+                            <tr>
+                                <td><%= user.name %></td>
+                                <td><%= user.email %></td>
+                                <td>
+                                    <span class="user-role">
+                                        <%= user.role_name %>
+                                    </span>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

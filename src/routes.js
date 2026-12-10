@@ -11,7 +11,8 @@ import {
     processLogout,
     requireLogin,
     showDashboard,
-    requireRole
+    requireRole,
+    showAllUsers
 } from './controllers/users.js';
 
 import {
@@ -166,6 +167,8 @@ router.get('/logout', processLogout);
 
 // Protected dashboard route
 router.get('/dashboard', requireLogin, showDashboard);
+// Admin-only users management route
+router.get('/users', requireRole('admin'), showAllUsers);
 
 // Error handling route
 router.get('/test-error', testErrorPage);
