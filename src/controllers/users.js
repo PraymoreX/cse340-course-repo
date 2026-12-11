@@ -1,4 +1,7 @@
-import { createUser, authenticateUser, getAllUsers,  } from '../models/users.js';
+import { createUser, authenticateUser, getAllUsers  } from '../models/users.js';
+
+import { getUserVolunteerProjects } from '../models/projects.js';
+
 import bcrypt from 'bcrypt';
 
 const saltRounds = 10;
@@ -95,13 +98,16 @@ export function requireLogin(req, res, next) {
     next();
 }
 
-export function showDashboard(req, res) {
+export async function showDashboard(req, res) {
     const user = req.session.user;
+
+    const volunteerProjects = await getUserVolunteerProjects(user.user_id);
 
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        volunteerProjects
     });
 }
 

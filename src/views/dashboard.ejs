@@ -14,6 +14,41 @@
                 <p><strong>Email:</strong> <%= email %></p>
             </div>
 
+            <section class="dashboard-volunteer-section">
+                <h2>My Volunteer Projects</h2>
+
+                <% if (volunteerProjects && volunteerProjects.length > 0) { %>
+                    <div class="volunteer-project-list">
+                        <% volunteerProjects.forEach(project => { %>
+                            <div class="volunteer-project">
+                                <h3><%= project.title %></h3>
+
+                                <p>
+                                    <strong>Organization:</strong>
+                                    <%= project.organization_name %>
+                                </p>
+
+                                <p>
+                                    <strong>Date:</strong>
+                                    <%= new Date(project.project_date).toLocaleDateString() %>
+                                </p>
+
+                                <a href="/project/<%= project.project_id %>">
+                                    View Project
+                                </a>
+
+                                <a href="/project/<%= project.project_id %>/remove-volunteer?from=dashboard">
+                                    Remove Registration
+                                </a>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <p>You have not volunteered for any projects yet.</p>
+                    <a href="/projects">Explore Available Projects</a>
+                <% } %>
+            </section>
+
             <% if (user && user.role_name === 'admin') { %>
                 <div class="dashboard-admin-actions">
                     <a class="dashboard-admin-link" href="/users">

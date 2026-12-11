@@ -45,7 +45,9 @@ import {
     processNewProjectForm,
     projectValidation,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    processVolunteerSignup,
+    processVolunteerRemoval
 } from './controllers/projects.js';
 
 // Create an Express router
@@ -98,6 +100,19 @@ router.post(
 );
 
 router.get('/project/:id', showProjectDetailsPage);
+
+// Volunteer registration routes
+router.get(
+    '/project/:id/volunteer',
+    requireLogin,
+    processVolunteerSignup
+);
+
+router.get(
+    '/project/:id/remove-volunteer',
+    requireLogin,
+    processVolunteerRemoval
+);
 
 router.get(
     '/new-project',
